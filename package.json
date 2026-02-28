@@ -1,0 +1,35 @@
+{
+  "name": "tracestack",
+  "version": "1.0.0",
+  "description": "Lightweight open-source Application Performance Monitoring (APM) platform",
+  "private": true,
+  "workspaces": [
+    "packages/server",
+    "packages/sdk",
+    "packages/dashboard"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:dashboard\"",
+    "dev:server": "npm run dev -w packages/server",
+    "dev:dashboard": "npm run dev -w packages/dashboard",
+    "build": "npm run build -w packages/sdk && npm run build -w packages/server && npm run build -w packages/dashboard",
+    "test": "npm run test -w packages/server && npm run test -w packages/sdk",
+    "lint": "eslint packages/*/src --ext .ts,.tsx",
+    "format": "prettier --write \"packages/*/src/**/*.{ts,tsx}\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "eslint": "^8.56.0",
+    "prettier": "^3.2.4",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT",
+  "author": "Onur Oluc",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/onuroluc/tracestack"
+  }
+}

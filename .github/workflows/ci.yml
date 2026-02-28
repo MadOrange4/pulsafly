@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [18.x, 20.x]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build SDK
+        run: npm run build -w packages/sdk
+
+      - name: Build Server
+        run: npm run build -w packages/server
+
+      - name: Build Dashboard
+        run: npm run build -w packages/dashboard
+
+      - name: Run Server Tests
+        run: npm run test -w packages/server
+
+      - name: Run SDK Tests
+        run: npm run test -w packages/sdk
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: lint-and-test
+    if: github.ref == 'refs/heads/main'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t tracestack:latest .
+
+      - name: Verify container starts
+        run: |
+          docker run -d --name tracestack-test -p 3899:3899 tracestack:latest
+          sleep 5
+          curl -f http://localhost:3899/api/health || exit 1
+          docker stop tracestack-test

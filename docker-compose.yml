@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  tracestack:
+    build: .
+    container_name: tracestack
+    ports:
+      - '3899:3899'
+    environment:
+      - TRACESTACK_PORT=3899
+      - TRACESTACK_HOST=0.0.0.0
+      - TRACESTACK_DB_PATH=/data/tracestack.db
+      - TRACESTACK_API_KEYS=ts_dev_key_12345,ts_prod_key_change_me
+      - TRACESTACK_CORS_ORIGINS=http://localhost:5173,http://localhost:3899
+      - LOG_LEVEL=info
+    volumes:
+      - tracestack-data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ['CMD', 'wget', '--no-verbose', '--tries=1', '--spider', 'http://localhost:3899/api/health']
+      interval: 30s
+      timeout: 3s
+      retries: 3
+
+volumes:
+  tracestack-data:
+    driver: local
