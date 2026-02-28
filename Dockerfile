@@ -35,9 +35,9 @@ FROM node:20-alpine AS production
 WORKDIR /app
 
 ENV NODE_ENV=production
-ENV TRACESTACK_PORT=3899
-ENV TRACESTACK_HOST=0.0.0.0
-ENV TRACESTACK_DB_PATH=/data/tracestack.db
+ENV PULSAFLY_PORT=3899
+ENV PULSAFLY_HOST=0.0.0.0
+ENV PULSAFLY_DB_PATH=/data/pulsafly.db
 
 # Copy built artifacts
 COPY --from=server-build /app/packages/server/dist ./packages/server/dist

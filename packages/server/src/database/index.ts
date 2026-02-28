@@ -1,3 +1,5 @@
+import path from 'path';
+import fs from 'fs';
 import Database from 'better-sqlite3';
 import { logger } from '../utils/logger.js';
 
@@ -11,6 +13,12 @@ export function getDatabase(): Database.Database {
 }
 
 export function initDatabase(dbPath: string): Database.Database {
+  // Ensure the directory exists
+  const dir = path.dirname(dbPath);
+  if (dir && dir !== '.') {
+    fs.mkdirSync(dir, { recursive: true });
+  }
+
   db = new Database(dbPath);
 
   // Enable WAL mode for better concurrent read/write performance

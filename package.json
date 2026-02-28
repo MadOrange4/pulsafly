@@ -1,5 +1,5 @@
 {
-  "name": "tracestack",
+  "name": "pulsafly",
   "version": "1.0.0",
   "description": "Lightweight open-source Application Performance Monitoring (APM) platform",
   "private": true,
@@ -30,6 +30,6 @@
   "author": "Onur Oluc",
   "repository": {
     "type": "git",
-    "url": "https://github.com/onuroluc/tracestack"
+    "url": "https://github.com/onuroluc/pulsafly"
   }
 }

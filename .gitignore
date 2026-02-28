@@ -5,6 +5,7 @@ build/
 .env.local
 *.db
 *.sqlite
+data/
 coverage/
 .DS_Store
 *.log

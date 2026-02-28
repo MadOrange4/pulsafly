@@ -8,10 +8,10 @@ import { MetricsCollector } from '../metrics.js';
  *
  * Usage:
  * ```typescript
- * import { TraceStack } from '@tracestack/sdk';
- * import { expressMiddleware } from '@tracestack/sdk/middleware/express';
+ * import { Pulsafly } from '@pulsafly/sdk';
+ * import { expressMiddleware } from '@pulsafly/sdk/middleware/express';
  *
- * const ts = new TraceStack({ ... });
+ * const ts = new Pulsafly({ ... });
  * app.use(expressMiddleware(ts.tracer, ts.metrics));
  * ```
  */

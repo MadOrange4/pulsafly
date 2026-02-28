@@ -1,16 +1,16 @@
 <div align="center">
 
-# 🔍 TraceStack
+# Pulsafly
 
 **Lightweight, open-source Application Performance Monitoring (APM)**
 
 Built with TypeScript · React · Node.js · SQLite · WebSocket
 
-[![CI](https://github.com/onuroluc/tracestack/actions/workflows/ci.yml/badge.svg)](https://github.com/onuroluc/tracestack/actions)
+[![CI](https://github.com/onuroluc/pulsafly/actions/workflows/ci.yml/badge.svg)](https://github.com/onuroluc/pulsafly/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.3-blue.svg)](https://www.typescriptlang.org/)
 
-<img src="packages/dashboard/public/favicon.svg" width="80" height="80" alt="TraceStack Logo" />
+<img src="packages/dashboard/public/favicon.svg" width="80" height="80" alt="Pulsafly Logo" />
 
 </div>
 
@@ -18,7 +18,7 @@ Built with TypeScript · React · Node.js · SQLite · WebSocket
 
 ## Overview
 
-TraceStack is a self-hosted APM platform that gives you complete visibility into your application's performance. Collect distributed traces, metrics, and events from your services and visualize them in a real-time dashboard.
+Pulsafly is a self-hosted APM platform that gives you complete visibility into your application's performance. Collect distributed traces, metrics, and events from your services and visualize them in a real-time dashboard.
 
 ### Key Features
 
@@ -36,10 +36,10 @@ TraceStack is a self-hosted APM platform that gives you complete visibility into
 
 ```
 ┌──────────────────┐     ┌──────────────────────────────────────┐
-│   Your App       │     │          TraceStack Server           │
+│   Your App       │     │          Pulsafly Server           │
 │                  │     │                                      │
 │  ┌────────────┐  │     │  ┌──────────┐  ┌──────────────────┐ │
-│  │ @tracestack│──┼────▶│  │ Collector │──│ SQLite Database  │ │
+│  │ @pulsafly│──┼────▶│  │ Collector │──│ SQLite Database  │ │
 │  │    /sdk    │  │POST │  │ Service   │  │  - traces        │ │
 │  └────────────┘  │/api/│  └──────┬───┘  │  - metrics       │ │
 │                  │ingest│         │      │  - events        │ │
@@ -68,8 +68,8 @@ TraceStack is a self-hosted APM platform that gives you complete visibility into
 ### 1. Clone & Install
 
 ```bash
-git clone https://github.com/onuroluc/tracestack.git
-cd tracestack
+git clone https://github.com/onuroluc/pulsafly.git
+cd pulsafly
 npm install
 ```
 
@@ -102,17 +102,17 @@ Navigate to [http://localhost:5173](http://localhost:5173) to see the real-time 
 ### Installation
 
 ```bash
-npm install @tracestack/sdk
+npm install @pulsafly/sdk
 ```
 
 ### Basic Setup
 
 ```typescript
-import { TraceStack } from '@tracestack/sdk';
+import { Pulsafly } from '@pulsafly/sdk';
 
-const ts = new TraceStack({
+const ts = new Pulsafly({
   serverUrl: 'http://localhost:3899',
-  apiKey: 'ts_dev_key_12345',
+  apiKey: 'pf_dev_key_12345',
   serviceName: 'my-api',
 });
 
@@ -140,12 +140,12 @@ await ts.tracer.trace('handleRequest', async (parentCtx) => {
 
 ```typescript
 import express from 'express';
-import { TraceStack, expressMiddleware } from '@tracestack/sdk';
+import { Pulsafly, expressMiddleware } from '@pulsafly/sdk';
 
 const app = express();
-const ts = new TraceStack({
+const ts = new Pulsafly({
   serverUrl: 'http://localhost:3899',
-  apiKey: 'ts_dev_key_12345',
+  apiKey: 'pf_dev_key_12345',
   serviceName: 'my-express-app',
 });
 
@@ -194,8 +194,8 @@ await ts.event('deploy', 'Deployed v1.2.3 to production', 'info', {
 docker-compose up -d
 
 # Or build manually
-docker build -t tracestack .
-docker run -d -p 3899:3899 -v tracestack-data:/data tracestack
+docker build -t pulsafly .
+docker run -d -p 3899:3899 -v pulsafly-data:/data pulsafly
 ```
 
 ## API Reference
@@ -204,7 +204,7 @@ docker run -d -p 3899:3899 -v tracestack-data:/data tracestack
 
 ```
 POST /api/ingest
-Header: x-tracestack-key: <api-key>
+Header: x-pulsafly-key: <api-key>
 ```
 
 ```json
@@ -264,18 +264,18 @@ Header: x-tracestack-key: <api-key>
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `TRACESTACK_PORT` | `3899` | Server port |
-| `TRACESTACK_HOST` | `0.0.0.0` | Bind address |
-| `TRACESTACK_DB_PATH` | `./tracestack.db` | SQLite database path |
-| `TRACESTACK_API_KEYS` | `ts_dev_key_12345` | Comma-separated API keys |
-| `TRACESTACK_CORS_ORIGINS` | `http://localhost:5173` | Allowed CORS origins |
-| `TRACESTACK_RETENTION_DAYS` | `30` | Data retention period |
+| `PULSAFLY_PORT` | `3899` | Server port |
+| `PULSAFLY_HOST` | `0.0.0.0` | Bind address |
+| `PULSAFLY_DB_PATH` | `./data/pulsafly.db` | SQLite database path |
+| `PULSAFLY_API_KEYS` | `pf_dev_key_12345` | Comma-separated API keys |
+| `PULSAFLY_CORS_ORIGINS` | `http://localhost:5173` | Allowed CORS origins |
+| `PULSAFLY_RETENTION_DAYS` | `30` | Data retention period |
 | `LOG_LEVEL` | `info` | Log level (debug/info/warn/error) |
 
 ## Project Structure
 
 ```
-tracestack/
+pulsafly/
 ├── packages/
 │   ├── server/          # Express API + WebSocket + SQLite
 │   │   ├── src/

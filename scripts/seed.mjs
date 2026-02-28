@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 
 /**
- * Seed script — populates TraceStack with realistic demo data.
+ * Seed script — populates Pulsafly with realistic demo data.
  * Run: node scripts/seed.mjs
  *
  * Make sure the server is running first: npm run dev:server
  */
 
-const SERVER_URL = process.env.TRACESTACK_URL ?? 'http://localhost:3899';
-const API_KEY = process.env.TRACESTACK_API_KEY ?? 'ts_dev_key_12345';
+const SERVER_URL = process.env.PULSAFLY_URL ?? 'http://localhost:3899';
+const API_KEY = process.env.PULSAFLY_API_KEY ?? 'pf_dev_key_12345';
 
 const SERVICES = ['api-gateway', 'user-service', 'order-service', 'payment-service', 'notification-service'];
 
@@ -129,7 +129,7 @@ async function send(payload) {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'x-tracestack-key': API_KEY,
+      'x-pulsafly-key': API_KEY,
     },
     body: JSON.stringify(payload),
   });
@@ -142,7 +142,7 @@ async function send(payload) {
 }
 
 async function seed() {
-  console.log('🌱 Seeding TraceStack with demo data...');
+  console.log('🌱 Seeding Pulsafly with demo data...');
   console.log(`   Server: ${SERVER_URL}`);
   console.log('');
 

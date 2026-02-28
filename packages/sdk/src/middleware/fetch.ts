@@ -6,10 +6,10 @@ import { MetricsCollector } from '../metrics.js';
  *
  * Usage:
  * ```typescript
- * import { TraceStack } from '@tracestack/sdk';
- * import { instrumentFetch } from '@tracestack/sdk/middleware/fetch';
+ * import { Pulsafly } from '@pulsafly/sdk';
+ * import { instrumentFetch } from '@pulsafly/sdk/middleware/fetch';
  *
- * const ts = new TraceStack({ ... });
+ * const ts = new Pulsafly({ ... });
  * instrumentFetch(ts.tracer, ts.metrics);
  * ```
  */

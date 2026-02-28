@@ -1,12 +1,12 @@
 const API_BASE = '/api';
-const API_KEY = 'ts_dev_key_12345';
+const API_KEY = 'pf_dev_key_12345';
 
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
   const response = await fetch(`${API_BASE}${path}`, {
     ...options,
     headers: {
       'Content-Type': 'application/json',
-      'x-tracestack-key': API_KEY,
+      'x-pulsafly-key': API_KEY,
       ...options?.headers,
     },
   });

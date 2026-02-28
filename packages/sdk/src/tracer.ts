@@ -1,5 +1,5 @@
 import { nanoid } from 'nanoid';
-import type { TraceStackConfig, Span, SpanContext } from './types.js';
+import type { PulsaflyConfig, Span, SpanContext } from './types.js';
 import { Transport } from './transport.js';
 
 interface ActiveSpan {
@@ -12,7 +12,7 @@ interface ActiveSpan {
 }
 
 export class Tracer {
-  private readonly config: TraceStackConfig;
+  private readonly config: PulsaflyConfig;
   private readonly transport: Transport;
   private spanBuffer: Span[] = [];
   private flushInterval: ReturnType<typeof setInterval> | null = null;
@@ -21,7 +21,7 @@ export class Tracer {
   // Async local storage for automatic context propagation
   private currentContext: SpanContext | null = null;
 
-  constructor(config: TraceStackConfig) {
+  constructor(config: PulsaflyConfig) {
     this.config = config;
     this.transport = new Transport(config);
   }
@@ -32,7 +32,7 @@ export class Tracer {
     this.flushInterval = setInterval(() => this.flush(), intervalMs);
 
     if (this.config.debug) {
-      console.debug(`[TraceStack] Tracer started for service: ${this.config.serviceName}`);
+      console.debug(`[Pulsafly] Tracer started for service: ${this.config.serviceName}`);
     }
   }
 
@@ -78,7 +78,7 @@ export class Tracer {
     const active = this.activeSpans.get(context.spanId);
     if (!active) {
       if (this.config.debug) {
-        console.warn(`[TraceStack] Span ${context.spanId} not found`);
+        console.warn(`[Pulsafly] Span ${context.spanId} not found`);
       }
       return;
     }
@@ -147,7 +147,7 @@ export class Tracer {
       // Re-add failed spans back to buffer (at the front)
       this.spanBuffer.unshift(...spans);
       if (this.config.debug) {
-        console.warn(`[TraceStack] Failed to flush ${spans.length} spans, re-queued`);
+        console.warn(`[Pulsafly] Failed to flush ${spans.length} spans, re-queued`);
       }
     }
   }

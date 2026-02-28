@@ -121,12 +121,12 @@ export function Settings() {
           <div>
             <h3 className="text-sm font-medium text-gray-300 mb-2">Environment Variables</h3>
             <div className="bg-gray-950 rounded-lg p-4 font-mono text-xs text-gray-300 space-y-1">
-              <p><span className="text-brand-400">TRACESTACK_PORT</span>=3899</p>
-              <p><span className="text-brand-400">TRACESTACK_HOST</span>=0.0.0.0</p>
-              <p><span className="text-brand-400">TRACESTACK_DB_PATH</span>=./tracestack.db</p>
-              <p><span className="text-brand-400">TRACESTACK_API_KEYS</span>=ts_dev_key_12345</p>
-              <p><span className="text-brand-400">TRACESTACK_CORS_ORIGINS</span>=http://localhost:5173</p>
-              <p><span className="text-brand-400">TRACESTACK_RETENTION_DAYS</span>=30</p>
+              <p><span className="text-brand-400">PULSAFLY_PORT</span>=3899</p>
+              <p><span className="text-brand-400">PULSAFLY_HOST</span>=0.0.0.0</p>
+              <p><span className="text-brand-400">PULSAFLY_DB_PATH</span>=./data/pulsafly.db</p>
+              <p><span className="text-brand-400">PULSAFLY_API_KEYS</span>=pf_dev_key_12345</p>
+              <p><span className="text-brand-400">PULSAFLY_CORS_ORIGINS</span>=http://localhost:5173</p>
+              <p><span className="text-brand-400">PULSAFLY_RETENTION_DAYS</span>=30</p>
               <p><span className="text-brand-400">LOG_LEVEL</span>=info</p>
             </div>
           </div>
@@ -135,12 +135,12 @@ export function Settings() {
             <h3 className="text-sm font-medium text-gray-300 mb-2">Quick Start</h3>
             <div className="bg-gray-950 rounded-lg p-4 font-mono text-xs text-gray-300 space-y-1">
               <p className="text-gray-500"># Install SDK in your app</p>
-              <p>npm install @tracestack/sdk</p>
+              <p>npm install @pulsafly/sdk</p>
               <p></p>
               <p className="text-gray-500"># Initialize</p>
-              <p>const ts = new TraceStack({'{'}</p>
+              <p>const ts = new Pulsafly({'{'}</p>
               <p>  serverUrl: 'http://localhost:3899',</p>
-              <p>  apiKey: 'ts_dev_key_12345',</p>
+              <p>  apiKey: 'pf_dev_key_12345',</p>
               <p>  serviceName: 'my-app',</p>
               <p>{'}'});</p>
               <p>ts.start();</p>

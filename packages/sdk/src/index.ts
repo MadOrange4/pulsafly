@@ -1,9 +1,9 @@
-import type { TraceStackConfig } from './types.js';
+import type { PulsaflyConfig } from './types.js';
 import { Tracer } from './tracer.js';
 import { MetricsCollector } from './metrics.js';
 import { Transport } from './transport.js';
 
-export type { TraceStackConfig, Span, Metric, Event, SpanContext } from './types.js';
+export type { PulsaflyConfig, Span, Metric, Event, SpanContext } from './types.js';
 export { Tracer } from './tracer.js';
 export { MetricsCollector } from './metrics.js';
 export { Transport } from './transport.js';
@@ -11,15 +11,15 @@ export { expressMiddleware } from './middleware/express.js';
 export { instrumentFetch } from './middleware/fetch.js';
 
 /**
- * Main TraceStack SDK entry point.
+ * Main Pulsafly SDK entry point.
  *
  * Usage:
  * ```typescript
- * import { TraceStack } from '@tracestack/sdk';
+ * import { Pulsafly } from '@pulsafly/sdk';
  *
- * const ts = new TraceStack({
+ * const ts = new Pulsafly({
  *   serverUrl: 'http://localhost:3899',
- *   apiKey: 'ts_dev_key_12345',
+ *   apiKey: 'pf_dev_key_12345',
  *   serviceName: 'my-api',
  * });
  *
@@ -35,20 +35,20 @@ export { instrumentFetch } from './middleware/fetch.js';
  * ts.metrics.histogram('payment.amount', 99.99, { currency: 'USD' });
  *
  * // Express middleware
- * import { expressMiddleware } from '@tracestack/sdk';
+ * import { expressMiddleware } from '@pulsafly/sdk';
  * app.use(expressMiddleware(ts.tracer, ts.metrics));
  *
  * // Graceful shutdown
  * process.on('SIGTERM', () => ts.stop());
  * ```
  */
-export class TraceStack {
+export class Pulsafly {
   public readonly tracer: Tracer;
   public readonly metrics: MetricsCollector;
   public readonly transport: Transport;
-  private readonly config: TraceStackConfig;
+  private readonly config: PulsaflyConfig;
 
-  constructor(config: TraceStackConfig) {
+  constructor(config: PulsaflyConfig) {
     this.config = {
       batchSize: 50,
       flushIntervalMs: 10000,
@@ -68,7 +68,7 @@ export class TraceStack {
     this.metrics.start();
 
     if (this.config.debug) {
-      console.debug(`[TraceStack] SDK initialized for service: ${this.config.serviceName}`);
+      console.debug(`[Pulsafly] SDK initialized for service: ${this.config.serviceName}`);
     }
   }
 
@@ -78,7 +78,7 @@ export class TraceStack {
     await this.metrics.stop();
 
     if (this.config.debug) {
-      console.debug('[TraceStack] SDK stopped');
+      console.debug('[Pulsafly] SDK stopped');
     }
   }
 

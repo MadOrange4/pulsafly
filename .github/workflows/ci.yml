@@ -50,11 +50,11 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Build Docker image
-        run: docker build -t tracestack:latest .
+        run: docker build -t pulsafly:latest .
 
       - name: Verify container starts
         run: |
-          docker run -d --name tracestack-test -p 3899:3899 tracestack:latest
+          docker run -d --name pulsafly-test -p 3899:3899 pulsafly:latest
           sleep 5
           curl -f http://localhost:3899/api/health || exit 1
-          docker stop tracestack-test
+          docker stop pulsafly-test

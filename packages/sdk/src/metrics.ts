@@ -1,8 +1,8 @@
-import type { TraceStackConfig, Metric } from './types.js';
+import type { PulsaflyConfig, Metric } from './types.js';
 import { Transport } from './transport.js';
 
 export class MetricsCollector {
-  private readonly config: TraceStackConfig;
+  private readonly config: PulsaflyConfig;
   private readonly transport: Transport;
   private buffer: Metric[] = [];
   private counters = new Map<string, number>();
@@ -10,7 +10,7 @@ export class MetricsCollector {
   private histograms = new Map<string, number[]>();
   private flushInterval: ReturnType<typeof setInterval> | null = null;
 
-  constructor(config: TraceStackConfig) {
+  constructor(config: PulsaflyConfig) {
     this.config = config;
     this.transport = new Transport(config);
   }

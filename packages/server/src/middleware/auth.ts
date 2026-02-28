@@ -2,7 +2,7 @@ import { Request, Response, NextFunction } from 'express';
 import { logger } from '../utils/logger.js';
 
 const API_KEYS = new Set(
-  (process.env.TRACESTACK_API_KEYS ?? 'ts_dev_key_12345').split(','),
+  (process.env.PULSAFLY_API_KEYS ?? 'pf_dev_key_12345').split(','),
 );
 
 export function authMiddleware(req: Request, res: Response, next: NextFunction): void {
@@ -12,13 +12,13 @@ export function authMiddleware(req: Request, res: Response, next: NextFunction):
     return;
   }
 
-  const apiKey = req.headers['x-tracestack-key'] as string | undefined;
+  const apiKey = req.headers['x-pulsafly-key'] as string | undefined;
 
   if (!apiKey || !API_KEYS.has(apiKey)) {
     logger.warn('Unauthorized request', { path: req.path, ip: req.ip });
     res.status(401).json({
       error: 'Unauthorized',
-      message: 'Invalid or missing API key. Set the x-tracestack-key header.',
+      message: 'Invalid or missing API key. Set the x-pulsafly-key header.',
     });
     return;
   }

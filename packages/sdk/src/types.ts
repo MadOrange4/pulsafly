@@ -1,5 +1,5 @@
-export interface TraceStackConfig {
-  /** TraceStack server URL (e.g., http://localhost:3899) */
+export interface PulsaflyConfig {
+  /** Pulsafly server URL (e.g., http://localhost:3899) */
   serverUrl: string;
   /** API key for authentication */
   apiKey: string;

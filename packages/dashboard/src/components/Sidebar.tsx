@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { BarChart3, Activity, Bell, Settings, Layers, Radio } from 'lucide-react';
+import { BarChart3, Activity, Bell, Settings, Radio } from 'lucide-react';
 import { clsx } from 'clsx';
 import { useMetricsStore } from '../stores/metricsStore';
 
@@ -15,15 +15,14 @@ export function Sidebar() {
 
   return (
     <aside className="w-64 bg-gray-900 border-r border-gray-800 flex flex-col min-h-screen">
-      {/* Logo */}
       <div className="p-6 border-b border-gray-800">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 bg-brand-600 rounded-lg flex items-center justify-center">
-            <Layers className="w-5 h-5 text-white" />
+          <div className="w-9 h-9 bg-gradient-to-br from-indigo-500 to-violet-600 rounded-lg flex items-center justify-center font-bold text-white text-sm select-none">
+            Pf
           </div>
           <div>
-            <h1 className="text-lg font-bold text-white tracking-tight">TraceStack</h1>
-            <p className="text-xs text-gray-500">APM Dashboard</p>
+            <h1 className="text-lg font-bold text-white tracking-tight">Pulsafly</h1>
+            <p className="text-xs text-gray-500">Performance Monitoring</p>
           </div>
         </div>
       </div>

@@ -1,7 +1,7 @@
 {
-  "name": "@tracestack/sdk",
+  "name": "@pulsafly/sdk",
   "version": "1.0.0",
-  "description": "TraceStack SDK for instrumenting Node.js applications",
+  "description": "Pulsafly SDK for instrumenting Node.js applications",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {

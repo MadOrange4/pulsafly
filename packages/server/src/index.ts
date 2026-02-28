@@ -43,7 +43,7 @@ alerting.start();
 
 // ─── Start Listening ───────────────────────────────────────────────────
 server.listen(config.port, config.host, () => {
-  logger.info(`🚀 TraceStack server running at http://${config.host}:${config.port}`);
+  logger.info(`🚀 Pulsafly server running at http://${config.host}:${config.port}`);
   logger.info(`📡 WebSocket available at ws://${config.host}:${config.port}/ws`);
   logger.info(`📊 Dashboard API at http://${config.host}:${config.port}/api`);
 });

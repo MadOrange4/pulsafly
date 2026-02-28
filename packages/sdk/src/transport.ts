@@ -1,4 +1,4 @@
-import type { IngestPayload, TraceStackConfig } from './types.js';
+import type { IngestPayload, PulsaflyConfig } from './types.js';
 
 export class Transport {
   private readonly serverUrl: string;
@@ -6,7 +6,7 @@ export class Transport {
   private readonly maxRetries: number;
   private readonly debug: boolean;
 
-  constructor(config: TraceStackConfig) {
+  constructor(config: PulsaflyConfig) {
     this.serverUrl = config.serverUrl.replace(/\/$/, '');
     this.apiKey = config.apiKey;
     this.maxRetries = config.maxRetries ?? 3;
@@ -22,14 +22,14 @@ export class Transport {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'x-tracestack-key': this.apiKey,
+            'x-pulsafly-key': this.apiKey,
           },
           body: JSON.stringify(payload),
         });
 
         if (response.ok) {
           if (this.debug) {
-            console.debug(`[TraceStack] Sent payload successfully`);
+            console.debug(`[Pulsafly] Sent payload successfully`);
           }
           return true;
         }
@@ -38,7 +38,7 @@ export class Transport {
           // Rate limited — exponential backoff
           const delay = Math.min(1000 * Math.pow(2, attempt), 30000);
           if (this.debug) {
-            console.debug(`[TraceStack] Rate limited, retrying in ${delay}ms`);
+            console.debug(`[Pulsafly] Rate limited, retrying in ${delay}ms`);
           }
           await this.sleep(delay);
           continue;
@@ -51,7 +51,7 @@ export class Transport {
         if (attempt < this.maxRetries) {
           const delay = Math.min(1000 * Math.pow(2, attempt), 10000);
           if (this.debug) {
-            console.debug(`[TraceStack] Send failed, retrying in ${delay}ms: ${lastError.message}`);
+            console.debug(`[Pulsafly] Send failed, retrying in ${delay}ms: ${lastError.message}`);
           }
           await this.sleep(delay);
         }
@@ -59,7 +59,7 @@ export class Transport {
     }
 
     if (this.debug) {
-      console.error(`[TraceStack] Failed to send after ${this.maxRetries} retries:`, lastError);
+      console.error(`[Pulsafly] Failed to send after ${this.maxRetries} retries:`, lastError);
     }
     return false;
   }

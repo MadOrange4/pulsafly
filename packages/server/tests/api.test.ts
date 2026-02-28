@@ -49,7 +49,7 @@ describe('API Routes', () => {
     it('should accept valid span data', async () => {
       const res = await request(app)
         .post('/api/ingest')
-        .set('x-tracestack-key', 'ts_dev_key_12345')
+        .set('x-pulsafly-key', 'pf_dev_key_12345')
         .send({
           spans: [
             {
@@ -73,7 +73,7 @@ describe('API Routes', () => {
     it('should accept metric data', async () => {
       const res = await request(app)
         .post('/api/ingest')
-        .set('x-tracestack-key', 'ts_dev_key_12345')
+        .set('x-pulsafly-key', 'pf_dev_key_12345')
         .send({
           metrics: [
             {
@@ -93,7 +93,7 @@ describe('API Routes', () => {
     it('should reject invalid data', async () => {
       const res = await request(app)
         .post('/api/ingest')
-        .set('x-tracestack-key', 'ts_dev_key_12345')
+        .set('x-pulsafly-key', 'pf_dev_key_12345')
         .send({
           spans: [{ invalid: true }],
         });
@@ -107,7 +107,7 @@ describe('API Routes', () => {
     it('should return empty traces initially', async () => {
       const res = await request(app)
         .get('/api/traces')
-        .set('x-tracestack-key', 'ts_dev_key_12345');
+        .set('x-pulsafly-key', 'pf_dev_key_12345');
 
       expect(res.status).toBe(200);
       expect(res.body.data).toEqual([]);
@@ -119,7 +119,7 @@ describe('API Routes', () => {
     it('should return service list', async () => {
       const res = await request(app)
         .get('/api/services')
-        .set('x-tracestack-key', 'ts_dev_key_12345');
+        .set('x-pulsafly-key', 'pf_dev_key_12345');
 
       expect(res.status).toBe(200);
       expect(res.body.data).toBeInstanceOf(Array);

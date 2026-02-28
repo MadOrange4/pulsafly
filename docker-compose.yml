@@ -1,20 +1,20 @@
 version: '3.8'
 
 services:
-  tracestack:
+  pulsafly:
     build: .
-    container_name: tracestack
+    container_name: pulsafly
     ports:
       - '3899:3899'
     environment:
-      - TRACESTACK_PORT=3899
-      - TRACESTACK_HOST=0.0.0.0
-      - TRACESTACK_DB_PATH=/data/tracestack.db
-      - TRACESTACK_API_KEYS=ts_dev_key_12345,ts_prod_key_change_me
-      - TRACESTACK_CORS_ORIGINS=http://localhost:5173,http://localhost:3899
+      - PULSAFLY_PORT=3899
+      - PULSAFLY_HOST=0.0.0.0
+      - PULSAFLY_DB_PATH=/data/pulsafly.db
+      - PULSAFLY_API_KEYS=pf_dev_key_12345,pf_prod_key_change_me
+      - PULSAFLY_CORS_ORIGINS=http://localhost:5173,http://localhost:3899
       - LOG_LEVEL=info
     volumes:
-      - tracestack-data:/data
+      - pulsafly-data:/data
     restart: unless-stopped
     healthcheck:
       test: ['CMD', 'wget', '--no-verbose', '--tries=1', '--spider', 'http://localhost:3899/api/health']
@@ -23,5 +23,5 @@ services:
       retries: 3
 
 volumes:
-  tracestack-data:
+  pulsafly-data:
     driver: local
